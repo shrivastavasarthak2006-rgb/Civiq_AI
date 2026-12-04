@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My CIVIQ AI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="account-shell">
+    <header class="account-top"><a href="index.html" class="account-brand"><span class="auth-mark">C</span><span>CIVIQ <b>AI</b></span></a><div class="account-actions"><a class="account-btn" href="index.html">Main website</a><button class="account-btn primary" id="logoutBtn">Log out</button></div></header>
+    <section class="account-welcome"><h1 id="welcomeName">Welcome!</h1><p>Your personal CIVIQ AI space.</p></section>
+
+    <section class="account-documents" id="documentUpload">
+      <div class="document-section-heading"><div><span class="document-eyebrow">CIVIQ AI DOCUMENT ASSISTANT</span><h2>Upload & Understand Your Document</h2><p>PDF, DOCX, TXT or MD upload karein. CIVIQ AI important points, dates, amounts aur things to verify simple language mein samjhayega.</p></div><span class="document-section-icon">▤</span></div>
+      <form id="documentUploadForm" class="document-upload-form">
+        <label class="document-file-picker" for="accountDocumentFile"><span class="document-file-icon">＋</span><span><strong id="accountFileName">Choose a document</strong><small>PDF · DOCX · TXT · MD · Maximum 10 MB</small></span><input id="accountDocumentFile" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" required></label>
+        <div class="document-controls"><label for="documentLanguage">Summary language<select id="documentLanguage"><option value="Hinglish">Hinglish</option><option value="Hindi">Hindi</option><option value="English">English</option></select></label><button class="document-submit" id="documentSubmit" type="submit">Generate AI Summary →</button></div>
+        <p id="documentMessage" class="document-message" role="status" aria-live="polite"></p>
+      </form>
+      <article id="accountDocumentResult" class="account-document-result hidden" aria-live="polite"><div class="account-result-top"><div><span class="document-eyebrow">YOUR DOCUMENT EXPLAINED</span><h3 id="accountResultTitle">Document summary</h3></div><span class="account-result-check">✓</span></div><div id="accountDocumentSummary" class="account-document-summary"></div><div class="account-result-actions"><button type="button" id="copyAccountSummary">Copy summary</button><button type="button" id="downloadAccountSummary">Download summary</button></div><small class="account-document-disclaimer">CIVIQ AI provides a simplified explanation, not legal or financial advice. Verify important decisions with the relevant authority or a qualified professional.</small></article>
+    </section>
+    <section class="account-grid">
+      <article class="account-tile"><div class="tile-icon">☎</div><h2>Call History</h2><p>Your previous CIVIQ AI calls, conversation summaries and available transcripts will appear here.</p><span class="tile-link">Call history integration coming next</span></article>
+      <article class="account-tile"><div class="tile-icon">▤</div><h2>My Documents</h2><p>Upload a document here after login and get a simple AI-generated explanation.</p><a class="tile-link" href="#documentUpload">Upload a document ↓</a></article>
+      <article class="account-tile"><div class="tile-icon">▧</div><h2>My Reports</h2><p>Access your saved document explanations and generated reports in one place.</p><span class="tile-link">Report history integration coming next</span></article>
+      <article class="account-tile"><div class="tile-icon">◎</div><h2>My Profile</h2><p>Review the email address and phone number associated with your account.</p><span class="tile-link">Account details</span></article>
+    </section>
+    <section class="account-profile"><h2>Account information</h2><div class="profile-row"><span id="profileEmail">Email: —</span><span id="profilePhone">Phone: —</span><span>Email verified ✓</span><span>Phone verification pending</span></div></section>
+    <p class="account-note">Your email has been verified. The phone number is saved but not SMS-verified yet. Previous call records will only be connected after secure phone verification is implemented.</p>
+  </main>
+  <script src="account.js"></script>
+</body>
+</html>

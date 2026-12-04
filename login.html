@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — CIVIQ AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-copy">
+      <a class="auth-brand" href="index.html"><span class="auth-mark">C</span><span><strong>CIVIQ <em>AI</em></strong><small>SAMJHO. BACHHO. AAGE BADHO.</small></span></a>
+      <h1>Your help, <span>all in one place.</span></h1>
+      <p>Sign in to keep your CIVIQ AI assistance, document activity and support history together in one personal space.</p>
+      <div class="auth-points"><div><span class="auth-check">✓</span> Email-verified sign in</div><div><span class="auth-check">✓</span> Your phone number linked to your account</div><div><span class="auth-check">✓</span> Personal reports and assistance history</div></div>
+    </section>
+    <section class="auth-card" aria-live="polite">
+      <div id="emailStep">
+        <h2>Welcome to CIVIQ AI</h2><p class="auth-sub">Enter your email and phone number to get a one-time login code.</p>
+        <form id="sendOtpForm">
+          <div class="auth-field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="auth-field"><label for="phone">Mobile number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" minlength="10" maxlength="18" required><span class="auth-hint">We will save this number to your profile. SMS verification will be added later.</span></div>
+          <div id="sendMessage" class="auth-message hidden"></div>
+          <button class="auth-btn" id="sendOtpBtn" type="submit">Send email OTP</button>
+        </form>
+      </div>
+      <div id="otpStep" class="hidden">
+        <h2>Verify your email</h2><p class="auth-sub" id="otpDescription">Enter the 6-digit code sent to your email address.</p>
+        <form id="verifyOtpForm">
+          <div class="auth-field"><label for="otp">6-digit OTP</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div>
+          <div id="verifyMessage" class="auth-message hidden"></div>
+          <button class="auth-btn" id="verifyOtpBtn" type="submit">Verify & continue</button>
+        </form>
+        <a href="#" id="changeDetails" class="auth-back">← Change email or phone number</a>
+      </div>
+      <p class="auth-legal">By continuing, you agree to use CIVIQ AI responsibly. Your phone number is collected for future call-history matching and is not SMS-verified yet.</p>
+      <a class="auth-back" href="index.html">← Back to website</a>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
