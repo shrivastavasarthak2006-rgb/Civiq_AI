@@ -9,8 +9,10 @@ import documentRoutes from './routes/documentRoutes.js';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://127.0.0.1:5500,http://localhost:5500')
-  .split(',').map((origin) => origin.trim()).filter(Boolean);
+const allowedOrigins = (
+  process.env.FRONTEND_ORIGIN ||
+  'http://127.0.0.1:5500,http://localhost:5500,https://civiq-ai-orcin.vercel.app,https://civiq-74pbj8zfm-shrivastavasarthak2006-8032s-projects.vercel.app'
+).split(',').map(origin => origin.trim());
 
 app.use(cors({ origin(origin, callback) {
   if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
