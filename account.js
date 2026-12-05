@@ -1,5 +1,5 @@
 (() => {
-  const API_BASE = (window.CIVIQ_API_BASE || 'http://localhost:5000').replace(/\/$/, '');
+  const API_BASE = (window.CIVIQ_API_BASE || 'https://civiq-ai-viia.onrender.com').replace(/\/$/, '');
   const token = localStorage.getItem('civiq-auth-token');
   if (!token) { window.location.replace('login.html'); return; }
   const $ = (id) => document.getElementById(id);
