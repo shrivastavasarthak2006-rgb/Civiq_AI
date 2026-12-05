@@ -6,7 +6,7 @@ import { createSessionToken } from '../middleware/authMiddleware.js';
 const otpStore = new Map();
 const sendAttempts = new Map();
 const OTP_TTL_MS = 5 * 60 * 1000;
-const RESEND_WAIT_MS = 60 * 1000;
+const RESEND_WAIT_MS = 0;
 const normalizeEmail = (value = '') => String(value).trim().toLowerCase();
 const validPhone = (value = '') => /^\+?[0-9\s()-]{10,18}$/.test(String(value).trim()) && String(value).replace(/\D/g, '').length >= 10;
 const nameFromEmail = (email) => {
