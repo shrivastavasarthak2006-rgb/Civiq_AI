@@ -4,3 +4,8 @@
   "cleanUrls": true,
   "trailingSlash": false
 }
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://https://civiq-ai-viia.onrender.com/api/:path*" }
+  ]
+}

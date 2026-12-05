@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const API_BASE = window.CIVIQ_API_BASE || 'https://civiq-ai-viia.onrender.com/api';
+  const API_BASE = window.CIVIQ_API_BASE || 'https://civiq-ai-viia.onrender.com';
   const $ = (id) => document.getElementById(id);
   const emailStep = $('emailStep');
   const otpStep = $('otpStep');
