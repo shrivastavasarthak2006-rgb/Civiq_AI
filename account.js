@@ -6,17 +6,25 @@
   const logout = () => { localStorage.removeItem('civiq-auth-token'); localStorage.removeItem('civiq-user'); window.location.href = 'login.html'; };
   $('logoutBtn').addEventListener('click', logout);
 
+  // Profile load: ab error par seedha logout nahi hota, reason screen par dikhta hai
   (async () => {
     try {
       const response = await fetch(`${API_BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error('Session expired');
+      const data = await response.json().catch(() => ({}));
+      console.log('ME status:', response.status, data);
+      if (!response.ok || !data.success) {
+        $('welcomeName').textContent = `Login check failed (${response.status}): ${data.message || 'unknown error'}`;
+        return;
+      }
       const user = data.user;
       $('welcomeName').textContent = `Welcome, ${user.name}!`;
       $('profileEmail').textContent = `Email: ${user.email}`;
       $('profilePhone').textContent = `Phone: ${user.phoneNumber}`;
       localStorage.setItem('civiq-user', JSON.stringify(user));
-    } catch { logout(); }
+    } catch (error) {
+      console.error('ME fetch failed:', error);
+      $('welcomeName').textContent = `Backend se connect nahi hua: ${error.message}`;
+    }
   })();
 
   const fileInput = $('accountDocumentFile');
@@ -56,13 +64,13 @@
         body
       });
       const data = await response.json().catch(() => ({}));
-      if (response.status === 401) { logout(); return; }
+      if (response.status === 401) { message.textContent = 'Session expire ho gaya. Dobara login karein.'; message.className = 'document-message error'; return; }
       if (!response.ok || !data.success) throw new Error(data.message || 'Document summary generate nahi ho paayi.');
       latestSummary = data.summary || '';
       $('accountResultTitle').textContent = data.fileName || file.name;
       $('accountDocumentSummary').textContent = latestSummary;
       result.classList.remove('hidden');
-      message.textContent = 'Summary ready! Aapka document process ho gaya.';
+      message.textContent = data.demoFallback ? 'Demo summary dikhayi gayi (AI service busy thi).' : 'Summary ready! Aapka document process ho gaya.';
       message.className = 'document-message success';
     } catch (error) {
       message.textContent = error.message || 'Backend se connect nahi ho pa raha.';
